@@ -3,7 +3,7 @@ from langchain_community.document_loaders import TextLoader
 from langchain_core.documents import Document
 
 
-def load_markdown(file_path: str) -> list[Document]:
+def load_markdown(file_path: str | Path) -> list[Document]:
     """
     加载 Markdown 文档。
 
@@ -17,12 +17,13 @@ def load_markdown(file_path: str) -> list[Document]:
     # 1. 检查文件是否存在
     path = Path(file_path)
 
-    if not path.exists():
-        raise FileNotFoundError(f"文件不存在: {file_path}")
+    if not path.is_file():
+        raise FileNotFoundError(f"文件不存在: {path}")
+
 
     # 2. 检查文件格式
     if path.suffix.lower() != ".md":
-        raise ValueError("目前只支持 Markdown 文件 (.md)")
+        raise ValueError(f"不支持的文件格式: {path.suffix}")
 
     # 3. 创建加载器
     loader = TextLoader(
