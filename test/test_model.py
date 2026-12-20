@@ -1,12 +1,3 @@
-"""
-Embedding 模型工厂测试。
-
-只验证 model.py 中与模型本身相关的行为：
-懒加载、单例、向量维度、归一化。
-
-向量落盘后的完整性校验见 test_save_embedding.py。
-"""
-
 import numpy as np
 
 from rag_langchain.embedding import model as embedding_model

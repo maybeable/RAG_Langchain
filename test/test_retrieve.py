@@ -1,22 +1,8 @@
-"""
-检索测试。
-
-验证 retrieve_documents() 的行为：
-召回数量、排序语义、关键问题的召回准确度。
-
-注意：similarity_search_with_score 返回的是余弦距离，
-0 表示完全相同，越大越不相关。
-"""
-
 import pytest
 
 from rag_langchain.retrieval.retrieve import retrieve_documents
 
-
-# ---------------------------------------------------------------------------
 # 基本行为
-# ---------------------------------------------------------------------------
-
 def test_returns_requested_count(populated_store):
     """应返回 k 条结果。"""
 
@@ -54,10 +40,7 @@ def test_k_larger_than_corpus(populated_store, chunks):
     assert len(results) == len(chunks)
 
 
-# ---------------------------------------------------------------------------
 # 召回质量
-# ---------------------------------------------------------------------------
-
 @pytest.mark.parametrize(
     "query, expected_keyword",
     [
@@ -121,11 +104,7 @@ def test_retrieved_chunks_have_source(populated_store):
     for document, _ in results:
         assert document.metadata.get("filename")
 
-
-# ---------------------------------------------------------------------------
 # 边界情况
-# ---------------------------------------------------------------------------
-
 def test_empty_store_returns_nothing(empty_store):
     """空库检索应返回空列表，不抛异常。"""
 

@@ -1,12 +1,3 @@
-"""
-pytest 公共 fixture。
-
-设计原则：
-1. 真实数据源（data/ 下的 Markdown）只读，不修改。
-2. 向量库一律落在 tmp_path 临时目录，绝不触碰项目的 chroma_db。
-3. 昂贵的产物（文档加载、切分）用 session 作用域复用。
-"""
-
 from pathlib import Path
 
 import pytest

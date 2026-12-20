@@ -1,10 +1,3 @@
-"""
-入库测试。
-
-验证 save_embeddings() 的行为：
-写入数量、幂等性、ID 稳定性、空库边界。
-"""
-
 import hashlib
 
 from rag_langchain.embedding.save_embedding import save_embeddings
@@ -16,11 +9,7 @@ def _make_id(chunk) -> str:
     content = f"{source}:{chunk.page_content}"
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
-
-# ---------------------------------------------------------------------------
 # 基本写入
-# ---------------------------------------------------------------------------
-
 def test_save_returns_chunk_count(isolated_store, chunks):
     """返回本次提交的 chunk 数量。"""
 
@@ -70,11 +59,7 @@ def test_metadata_persisted(isolated_store, chunks):
     assert all(metadata for metadata in metadatas)
     assert all("section_path" in metadata for metadata in metadatas)
 
-
-# ---------------------------------------------------------------------------
 # 幂等与 ID 稳定性
-# ---------------------------------------------------------------------------
-
 def test_save_is_idempotent(isolated_store, chunks):
     """重复入库不应产生重复数据。"""
 
@@ -121,11 +106,7 @@ def test_id_changes_when_content_changes(chunks):
 
     assert _make_id(modified) != original
 
-
-# ---------------------------------------------------------------------------
 # 边界情况
-# ---------------------------------------------------------------------------
-
 def test_save_empty_list_returns_zero(empty_store):
     """空列表应返回 0，且不写入任何数据。"""
 

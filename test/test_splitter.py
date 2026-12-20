@@ -1,20 +1,6 @@
-"""
-切分器测试。
-
-重点覆盖历史上出现过的缺陷：
-- 代码围栏与 Python 缩进被清洗函数破坏
-- 章节前缀只盖住每个章节的第一个 chunk
-- 残留 --- 分隔线与极短噪声 chunk
-- 四级标题未被纳入切分
-"""
-
 from rag_langchain.chunks.splitter import clean_markdown, split_markdown
 
-
-# ---------------------------------------------------------------------------
 # clean_markdown
-# ---------------------------------------------------------------------------
-
 def test_clean_markdown_removes_horizontal_rules():
     """独占一行的 --- 分隔线应被删除。"""
 
@@ -45,11 +31,7 @@ def test_clean_markdown_keeps_inline_dashes():
 
     assert clean_markdown(text) == text
 
-
-# ---------------------------------------------------------------------------
 # split_markdown：章节上下文
-# ---------------------------------------------------------------------------
-
 def test_every_chunk_has_section_prefix(chunks):
     """每个 chunk 都必须带章节前缀，否则召回后无法判断归属。"""
 
@@ -79,11 +61,7 @@ def test_h4_headings_captured(chunks):
 
     assert len(h4_chunks) >= 3, f"四级标题未被单独切分：{h4_chunks}"
 
-
-# ---------------------------------------------------------------------------
 # split_markdown：代码完整性
-# ---------------------------------------------------------------------------
-
 def test_code_fence_preserved(chunks):
     """代码围栏 ``` 应完整保留。"""
 
@@ -110,10 +88,7 @@ def test_inline_code_preserved(chunks):
     assert "`requests`" in joined
     assert "`.venv`" in joined
 
-
-# ---------------------------------------------------------------------------
 # split_markdown：噪声与尺寸
-# ---------------------------------------------------------------------------
 
 def test_no_noise_chunks(chunks):
     """去掉前缀后，有效正文不得过短。"""
@@ -134,7 +109,7 @@ def test_no_noise_chunks(chunks):
 
 
 def test_no_dangling_horizontal_rules(chunks):
-    """切分结果不应残留独占一行的 ---。"""
+    #切分结果不应残留独占一行的 ---。
 
     import re
 
@@ -147,11 +122,6 @@ def test_no_dangling_horizontal_rules(chunks):
 
 
 def test_chunk_size_within_limit(chunks):
-    """正文长度不应超过 chunk_size 上限。
-
-    注意：chunk_size 约束的是正文，章节前缀是切分后额外注入的，
-    因此实际 page_content 长度可能略超上限。
-    """
 
     def body_len(chunk) -> int:
         text = chunk.page_content
@@ -176,10 +146,8 @@ def test_metadata_contains_source(chunks):
         assert chunk.metadata.get("source")
 
 
-# ---------------------------------------------------------------------------
-# split_markdown：参数与边界
-# ---------------------------------------------------------------------------
 
+# split_markdown：参数与边界
 def test_split_empty_document_list():
     """空输入应返回空列表，不抛异常。"""
 
