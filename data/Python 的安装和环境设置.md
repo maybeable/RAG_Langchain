@@ -1,12 +1,12 @@
 # Python 的安装和环境设置
 
--  2026 年 07 月 07 日
+- 发布日期：2026 年 07 月 07 日
 
 > 把 Python 装到电脑上，给项目建好自己的专属环境（venv），跑起第一个 Python 程序、认一认代码结构，再动手装一个第三方库（`requests`）用 Python 调一次 API——pip、requirements.txt 一并落地。后端要用的环境，这一节一次备齐。
 
-------
+---
 
-## 我们需要 Python 了
+## 1. 我们需要 Python 了
 
 上一节我们亲手调用了两个 API，也定下了目标：接下来要用 Python，给我们的网站写一个自己的 API。
 
@@ -18,9 +18,9 @@
 
 这一节把后端要用的环境一次备齐：**装好 Python、给项目建一套自己的专属环境、跑起第一个程序认一认代码，最后动手装一个第三方库、用 Python 调一次 API。**
 
-------
+---
 
-## 装 Python
+## 2. 装 Python
 
 安装 Python 之前，可以先确认一下你电脑上是否已经安装了 Python：
 
@@ -28,15 +28,11 @@
 python3 --version    # 打印出 Python 3.x 的版本号，就装好了
 ```
 
-复制
-
 或者（Windows 一般是输入 `python` 而非 `python3`）：
 
 ```bash
 python --version
 ```
-
-复制
 
 - 打印出 Python 3.x 的版本号，就说明已经安装了 Python。
 - 如果打印出 Python 2.x 的版本号，那要注意一下：2.x 版本的 Python 官方已经不再维护了，我们也不建议再用。
@@ -54,21 +50,17 @@ python --version
 python3 --version    # 打印出 Python 3.x 的版本号，就装好了
 ```
 
-复制
-
 或者：
 
 ```bash
 python --version
 ```
 
-复制
-
 应该就可以看到刚刚安装的最新版 Python 的版本号了。
 
-------
+---
 
-### `python3` 和 `python`
+### 2.1 `python3` 和 `python`
 
 为什么在 macOS 上敲的命令是 `python3` 而不是 `python` 呢？
 
@@ -89,9 +81,9 @@ python --version
 
 对于我们使用来说，可以分别试一下，哪个能用就用哪个。
 
-------
+---
 
-## 如果我们电脑里不止一个 Python
+## 3. 如果我们电脑里不止一个 Python
 
 对于以前从来没有安装过 Python、但电脑上仍然已经有 Python 的情况——这很正常。它可能是操作系统自带的，也可能是你以前装别的软件时顺带装上的。
 
@@ -104,8 +96,6 @@ python --version
 ```bash
 which python3
 ```
-
-复制
 
 如果是 Windows 或 Linux，可以看如下的对照：
 
@@ -124,8 +114,6 @@ which python3
 which -a python3
 ```
 
-复制
-
 你可能会看到好几条路径（每个人机器不一样，多少不等）——排在最前面的那个，就是当前生效的。
 
 一个值得记住的生存技能：
@@ -141,8 +129,6 @@ which -a python3
 Python 3.14.6
 ```
 
-复制
-
 但如果我明确想用 `python3.12`，就可以不用 `python3` 这个命令，而是直接用 `python3.12`：
 
 ```bash
@@ -150,11 +136,9 @@ Python 3.14.6
 Python 3.12.9
 ```
 
-复制
+---
 
-------
-
-## venv 与环境隔离
+## 4. venv 与环境隔离
 
 盘点一下刚才看到的现状：电脑里可能住着好几个 Python，`python` 和 `python3` 还可能各指各的——每次都要靠 `which` 确认“我现在用的到底是哪一个”，这本身就是个负担。这是关于**不同 Python 版本管理**的困境。
 
@@ -164,7 +148,7 @@ Python 3.12.9
 
 所以，事情现在变得复杂了。首先，电脑上会有不同版本的 Python，我们的不同项目可能分别依赖不同版本的 Python；其次，每个项目还会各自依赖一些不同版本的工具包。
 
-![一台电脑上可以住着多个 Python，每个项目用 venv 绑定自己专属的 Python 版本和第三方依赖，互不影响](https://xn--ygr25xpohxwz.com/images/module-5-2-envs.webp)
+
 
 在 4.2 讲前端依赖时，我们立过一条规矩——**依赖应该跟着项目走**，每个项目有自己的 `node_modules`。Python 项目应对同样的处境，也有相似的方案。
 
@@ -172,7 +156,7 @@ Python 官方对这个局面的解法是：**别在系统那堆 Python 里纠结
 
 具体怎么做呢？
 
-### 一个示例
+### 4.1 一个示例
 
 假设一个项目的路径是 `~/project_A`，它需要用到 Python 3.12。那么我们就可以先进入项目目录，然后创建一个 `.venv`：
 
@@ -181,8 +165,6 @@ cd ~/project_A
 python3.12 -m venv .venv
 ```
 
-复制
-
 这个 `.venv` 是一个目录，它会帮我们管理当前目录的 Python 环境——用的是电脑上哪个版本的 Python、安装了哪些第三方包，以及这些包分别是什么版本。
 
 但创建 `.venv` 之后，还无法立即使用（这点与 Node 的 `package.json` 不同）：`.venv` 还需要**激活**才可以。
@@ -190,8 +172,6 @@ python3.12 -m venv .venv
 ```bash
 source .venv/bin/activate
 ```
-
-复制
 
 激活之后，终端命令行的最前面，会自动带上 `(.venv)` 的标识。在这种情况下，无论用 `python` 命令（此刻可以用 `python` 命令了，哪怕之前不能用、只能用 `python3`）还是 `python3` 命令，都只会指向 Python 3.12；并且安装第三方库的时候，也只会装到 `~/project_A` 这个项目下的 `.venv` 之中，而不是全局。
 
@@ -203,11 +183,9 @@ source .venv/bin/activate
 deactivate
 ```
 
-复制
+### 4.2 常见疑问
 
-### 常见疑问
-
-#### 1. 两个项目的虚拟环境目录都叫 `.venv`，激活后都显示 `(.venv)`，怎么区分？
+#### 4.2.1 两个项目的虚拟环境目录都叫 `.venv`，激活后都显示 `(.venv)`，怎么区分？
 
 如果有两个项目 `project_A` 和 `project_B`，它们管理虚拟环境的目录都叫 `.venv` 吗？激活之后都是显示 `(.venv)` 这个提示符吗？我该如何判断当前在哪一个虚拟环境？
 
@@ -219,17 +197,15 @@ deactivate
 python3 -m venv --prompt=project_A .venv
 ```
 
-复制
-
 这样，创建的 venv 目录名仍然是 `.venv`，但在终端上看到的就不再是 `(.venv)` 而是 `(project_A)` 了。
 
-#### 2. 我已经在用 miniconda / anaconda 了，接下来怎么用 venv？
+#### 4.2.2 我已经在用 miniconda / anaconda 了，接下来怎么用 venv？
 
 如果你打开终端之后，每次命令行的最前面都会有一个 `(base)` 这样的提示符，那么大概率说明你已经在使用 miniconda / anaconda 了，我们统称为 conda。
 
 conda 也可以管理 Python 虚拟环境。**如果你已经在使用 conda 了，那么就不再建议你使用 venv 进行 Python 环境的管理**——因为 conda 采用的是一个完全不同的环境管理策略，如图所示：
 
-![conda 用一套自己的方式在系统里管理多个独立环境（base、myenv312…），每个环境可装不同的 Python 版本，项目自己不保存环境上下文](https://xn--ygr25xpohxwz.com/images/module-5-2-conda.webp)
+
 
 conda 实际上是全局安装的，用一套自己的方式在管理多个不同的 Python 环境，每一个环境都会有一个自己的名字，默认的环境名叫 `base`，用户可以自己创建一个新的环境（比如 `myenv312`），每一个环境中可以安装不同的 Python 版本。
 
@@ -241,7 +217,7 @@ conda 的“侵略性”比较强，一旦按照官方的指引安装了 conda �
 
 我们的课程后续会使用 venv 来做 Python 环境的管理。如果你现在在用 conda，并且想以后也改用 venv，那么建议先退出 conda。
 
-#### 3. 如何退出 conda
+#### 4.2.3 如何退出 conda
 
 如果每次打开终端都会看到 `(base)` 这样的提示符，那么可以执行下面的命令，关闭 conda 的自动启动：
 
@@ -249,15 +225,11 @@ conda 的“侵略性”比较强，一旦按照官方的指引安装了 conda �
 conda config --set auto_activate_base false
 ```
 
-复制
-
 > 这里有个版本差异要注意：**较新版本的 conda（24.9 及以后）** 把这个配置项改名成了 `auto_activate`，所以新版也可以写成：
 >
 > ```bash
 > conda config --set auto_activate false
 > ```
->
-> 复制
 >
 > 新版用 `auto_activate_base` 仍然有效，只是会多打印一句“该项已弃用”的警告。**两条命令你机器上哪条不报错就用哪条**——旧版认前者，新版两者都认。
 
@@ -269,19 +241,15 @@ conda config --set auto_activate_base false
 conda activate
 ```
 
-复制
-
 需要退出 conda 的时候，用下面这个命令可以退出：
 
 ```bash
 conda deactivate
 ```
 
-复制
+---
 
-------
-
-## 在项目中创建后端目录和 .venv
+## 5. 在项目中创建后端目录和 `.venv`
 
 环境问题搞定了，接下来我们就回到自己的项目，创建一个后端目录，用 Python 小试牛刀。先给我们的后端代码安个家，就放在贯穿全程的项目里：
 
@@ -290,8 +258,6 @@ cd ~/zero-to-tech
 mkdir backend
 cd backend
 ```
-
-复制
 
 > 这里你可能会冒出一个问题：在 `zero-to-tech` 项目下，后端有了自己的 `backend/` 目录，那要不要也建一个 `frontend/`，把前端挪进去，弄得对称一点？
 >
@@ -307,8 +273,6 @@ cd backend
 python3 -m venv --prompt=zero-to-tech .venv
 ```
 
-复制
-
 执行完，`ls -a` 看一眼——多了一个 `.venv` 文件夹。**这个文件夹就是虚拟环境本身**：里面放着一份专属于这个项目的 Python（还有一个叫 pip 的工具——它是干什么的，等真正需要的那一刻再说）。
 
 建好了，我们先“激活”（activate）：
@@ -317,15 +281,11 @@ python3 -m venv --prompt=zero-to-tech .venv
 source .venv/bin/activate
 ```
 
-复制
-
 注意看提示符，前面多了一个 `(zero-to-tech)`：
 
 ```text
 (zero-to-tech) libo@Mac backend %
 ```
-
-复制
 
 这个括号在提醒你：**你现在用的，是这个项目自己的那套 Python。** 空口无凭，拿刚学的 `which` 验证一下：
 
@@ -334,8 +294,6 @@ which python     # → /Users/你的用户名/zero-to-tech/backend/.venv/bin/pyt
 which python3    # → /Users/你的用户名/zero-to-tech/backend/.venv/bin/python3
 ```
 
-复制
-
 两条路径都指进了 `.venv`——刚才那一堆候选 Python 带来的混乱，在这个项目里就此终结：**`python` 和 `python3` 指向同一份，就是项目自己的这份，再无悬念。**
 
 想退出来的时候，一个词：
@@ -343,8 +301,6 @@ which python3    # → /Users/你的用户名/zero-to-tech/backend/.venv/bin/pyt
 ```bash
 deactivate
 ```
-
-复制
 
 提示符前的 `(zero-to-tech)` 消失，你又回到了系统环境。感受完就再 `source .venv/bin/activate` 回来。从今往后给自己立个习惯：**进这个项目干活，先激活。**
 
@@ -357,11 +313,9 @@ deactivate
 backend/.venv/
 ```
 
-复制
+---
 
-------
-
-## 第一个 Python 程序
+## 6. 第一个 Python 程序
 
 环境好了，我们写一个程序运行一下：**用 Python 生成一段 JSON**。
 
@@ -381,15 +335,11 @@ def make_data():
 print(make_data())
 ```
 
-复制
-
 回到终端，运行它（运行之前，先确定当前目录下有这个文件）：
 
 ```bash
 python3 first_json.py
 ```
-
-复制
 
 终端打印出：
 
@@ -397,27 +347,23 @@ python3 first_json.py
 {"message": "hello, world", "from": "zero-to-tech"}
 ```
 
-复制
-
 一段 JSON 出来了。这就说明我们的 Python 运行环境已经好了。
 
 可以看到，**运行一个 Python 程序，就是“一条 `python3` 命令”＋“一个 `.py` 文件”，就这么直接**——不用构建、不用编译、不用浏览器。以前我们的 JS 代码靠浏览器跑，现在我们的 Python 代码靠 `python3` 跑。
 
-------
+---
 
-## 顺着这几行代码，认一认 Python
+## 7. 顺着这几行代码，认一认 Python
 
 先说清楚：**这不是语法课。** 在有 AI 的时代，语法可以边用边查；我们真正需要的，是**认得结构**——看到一段 Python 代码，知道它大致的写法。我们一起看一下（看不懂也没关系）。
 
 刚才这个程序虽然就短短几行，但也已经是比较典型的 Python 代码文件。从上往下看。
 
-### ① 引入库
+### 7.1 引入库
 
 ```python
 import json
 ```
-
-复制
 
 第一行，通过 `import` 引入一个 `json` 库。
 
@@ -430,17 +376,15 @@ Python 在**安装的时候，就自带了一大批现成的工具**，统称**�
 
 > 有标准库，自然就有**第三方库**——不是 Python 自带的，而是世界各地的开发者写好后发布到网上的库，使用第三方库的时候**要先安装，才能 `import`**。这套逻辑我们在前端见过：比如 anime.js 就是我们用 `npm install` 装回来的第三方库。Python 这边的第三方库**装到哪儿**，你今天其实已经准备好答案了——就装进 `.venv` 这个项目专属的环境里；至于**怎么装**，下一段我们就装一个、用一个，亲眼看它落进 `.venv`。
 
-### ② 变量
+### 7.2 变量
 
 ```python
 site_name = "zero-to-tech"
 ```
 
-复制
-
 第二行，定义了一个叫 `site_name` 的变量，它的值是 `"zero-to-tech"`。这个写法很容易理解，就是直接 `名字 = 值`。
 
-### ③ 函数，以及缩进
+### 7.3 函数，以及缩进
 
 ```python
 def make_data():
@@ -448,27 +392,23 @@ def make_data():
     return json.dumps(data)
 ```
 
-复制
-
 `def` 用来定义函数。注意函数体是**靠缩进**表示的——这是 Python 最显眼的规矩：JS 用花括号 `{}` 圈定代码块，**Python 里缩进本身就是语法**。哪些行缩进对齐，哪些行就属于同一块。
 
 函数里面的最后一行是 `return`，就是这个函数最终会给出一个什么结果。
 
-### ④ 打印
+### 7.4 打印
 
 ```python
 print(make_data())
 ```
 
-复制
-
 `print` 的意思就是在终端上打印（或者说显示）一些内容，这一行的意思就是把 `make_data()` 这个函数的结果打印到终端。
 
 所以这段代码会把函数里面定义的 `data` 的值以 JSON 格式打印出来。
 
-------
+---
 
-## 装第一个第三方库：用 Python 调一次 API
+## 8. 装第一个第三方库：用 Python 调一次 API
 
 `first_json.py` 里的 `json` 是**标准库**，`import` 就能用。但让 Python 真正强大的，是那些海量的**第三方库**。刚才只是嘴上说了说，这就来装一个、用一个——顺便把 pip 和依赖清单一次讲透。
 
@@ -481,15 +421,11 @@ resp = requests.get("https://api.ipify.org?format=json")
 print(resp.json())
 ```
 
-复制
-
 `requests` 是 Python 世界最有名的第三方库之一，专门用来发网络请求——你可以把它理解成“**代码版的 curl**”。跑跑看：
 
 ```bash
 python3 api_demo.py
 ```
-
-复制
 
 结果不是 IP，而是一段**报错**：
 
@@ -497,19 +433,15 @@ python3 api_demo.py
 ModuleNotFoundError: No module named 'requests'
 ```
 
-复制
-
 **报错是线索**（这句话这门课会一直强调）。它说得很直白：找不到 `requests` 这个模块——因为它不是标准库，Python 没自带，**得先装**。
 
-### pip：装第三方库的工具
+### 8.1 pip：装第三方库的工具
 
 装 Python 第三方库的工具，叫 **pip**——它在你装 Python 时就一起装好了，就是后端世界的 npm（4.2 你用 `npm install` 装过 anime.js，现在轮到 `pip install`）。先确认自己在 `(zero-to-tech)` 环境里（提示符带着括号），然后：
 
 ```bash
 pip install requests
 ```
-
-复制
 
 > **一条生存法则，从现在记起：装包之前，先瞄一眼提示符，确认 `(zero-to-tech)` 在。** 最常见的翻车就是忘了激活、把包装到了外面——回头一跑代码报“找不到模块”，人就懵了。
 
@@ -521,15 +453,11 @@ pip install requests
 pip show requests
 ```
 
-复制
-
 ```text
 Name: requests
 Version: 2.34.2
 Location: /Users/你的用户名/zero-to-tech/backend/.venv/lib/python3.x/site-packages
 ```
-
-复制
 
 `Location` 那行，路径**指进了 `.venv`**——正是我们刚建的那间“项目专属的屋子”。requests 只住进了这个项目，没安装到全局环境，所以也不会和别的项目打架。前面讲了半天 venv 的道理，这一刻**落到实处了**。（也可以敲 `ls .venv/lib/python*/site-packages/`，亲眼看到 requests 的目录就躺在里面。）
 
@@ -539,19 +467,15 @@ Location: /Users/你的用户名/zero-to-tech/backend/.venv/lib/python3.x/site-p
 python3 api_demo.py
 ```
 
-复制
-
 ```text
 {'ip': '114.86.123.45'}
 ```
-
-复制
 
 **通了。** 我们用 Python 查到了自己的公网 IP——和上一节（5.1）用 curl 干的是同一件事，只不过这回是**程序在调 API**，正是 5.1 说的那句“API 是设计给计算机程序用的”。（往后我们自己的后端，也可以像这样去调别人的 API。）
 
 > 眼尖的你可能发现：这回打印出来的 `{'ip': ...}` 是**单**引号，而刚才 `first_json.py` 打印的 `{"message": ...}` 是**双**引号，怎么不一样？因为它们其实是两种东西：`first_json.py` 里 `json.dumps(...)` 产出的是一段 **JSON 文本**（JSON 规定用双引号）；而这里 `resp.json()` 直接把返回的 JSON **解析成了一个 Python 字典**，打印字典时 Python 习惯用单引号。**字典 ≈ JSON**——这个对应关系以后天天见。
 
-### requirements.txt：给依赖记一本账
+### 8.2 `requirements.txt`：给依赖记一本账
 
 现在冒出一个新问题：`.venv` 不进 Git（刚立的规矩），那别人拿到这个项目之后，怎么知道要装 `requests`？或者我们把代码拉到服务器上之后，应该如何安装依赖？
 
@@ -560,8 +484,6 @@ python3 api_demo.py
 ```bash
 pip freeze > requirements.txt
 ```
-
-复制
 
 `cat requirements.txt` 看一眼：
 
@@ -573,15 +495,11 @@ requests==2.34.2
 urllib3==2.7.0
 ```
 
-复制
-
 每个包一行，**版本号钉得死死的**（连那几个“依赖的依赖”也一并列上了）。以后任何人拿到项目，一条命令就能装齐一模一样的环境：
 
 ```bash
 pip install -r requirements.txt
 ```
-
-复制
 
 这就是后端版的 `npm install`。和 `.venv` 相反，**`requirements.txt` 要进 Git**——它是项目的一部分，得跟着代码走。到模块 7 上服务器时，需要在服务器上安装依赖的时候，这份清单的价值就能体现了。
 

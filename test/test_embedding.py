@@ -1,32 +1,37 @@
-from rag_langchain.loader.loader import load_markdown
-from rag_langchain.chunks.splitter import split_markdown
-from rag_langchain.embedding.embedding import embed_chunks
+from rag_langchain.storage.db_config import get_vector_store
 
 
 def main():
-    # 1. 加载文档
-    documents = load_markdown("data/Python 的安装和环境设置.md")
+    # 1. 获取向量数据库（Embedding 模型由 storage 自动挂载，无需手动向量化）
+    vector_store = get_vector_store()
 
-    # 2. 文本切分
-    chunks = split_markdown(documents)
+    # 2. 读取库中实际落盘的向量
+    result = vector_store.get(include=["documents", "embeddings"])
 
-    # 3. 文本向量化
-    embeddings = embed_chunks(chunks)
-    
-    # 4. 检查 Chunk 和向量数量是否一致
-    assert len(chunks) == len(embeddings), (
+    stored_documents = result["documents"] or []
+
+    # embeddings 是 numpy 数组，不能用 `or []`（空数组真值歧义会报错）
+    stored_embeddings = result["embeddings"]
+    embedding_count = 0 if stored_embeddings is None else len(stored_embeddings)
+
+    print(f"库中文档数量：{len(stored_documents)}")
+    print(f"库中向量数量：{embedding_count}")
+
+    if embedding_count == 0:
+        print("库中没有向量，请先运行 test_storage.py 入库。")
+        return
+
+    print(f"向量维度：{len(stored_embeddings[0])}")
+    print(f"第一个向量：{stored_embeddings[0][:10]}")
+
+    # 3. 校验向量与文档数量一致
+    assert len(stored_documents) == embedding_count, (
         f"向量数量不匹配！"
-        f"Chunk 数量：{len(chunks)}，"
-        f"Embedding 数量：{len(embeddings)}"
+        f"文档数量：{len(stored_documents)}，"
+        f"向量数量：{embedding_count}"
     )
 
-    # 5. 检查结果
-    print(f"Chunk 数量：{len(chunks)}")
-    print(f"Embedding 数量：{len(embeddings)}")
-
-    if embeddings:
-        print(f"向量维度：{len(embeddings[0])}")
-        print(f"第一个向量：{embeddings[0][:10]}")
+    print("校验通过：文档与向量数量一致。")
 
 
 if __name__ == "__main__":

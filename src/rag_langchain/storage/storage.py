@@ -1,67 +1,36 @@
 import hashlib
-from rag_langchain.storage.db_config import get_collection
 from langchain_core.documents import Document
+from rag_langchain.storage.db_config import get_vector_store
+
 
 def save_embeddings(
     chunks: list[Document],
-    embeddings: list[list[float]],
 ) -> int:
     """
-    将文本、向量和元数据保存到 ChromaDB。
+    将文本和元数据保存到 ChromaDB。
 
     Args:
         chunks: 切分后的 Document 列表。
-        embeddings: 对应的文本向量。
+        embedding_function: Embedding 模型对象。
 
     Returns:
         int: 本次写入的 Chunk 数量。
     """
 
-    # 1. 检查数据数量
-    if len(chunks) != len(embeddings):
-        raise ValueError(
-            f"数据数量不匹配："
-            f"chunks={len(chunks)}, "
-            f"embeddings={len(embeddings)}"
-        )
-
+    # 1. 检查数据
     if not chunks:
         return 0
 
-    # 2. 检查向量维度
-    dimension = len(embeddings[0])
-
-    if dimension == 0:
-        raise ValueError("Embedding 向量不能为空")
-
-    if any(len(vector) != dimension for vector in embeddings):
-        raise ValueError("Embedding 向量维度不一致")
-
-    # 3. 提取原始文本
-    documents = [
-        chunk.page_content
-        for chunk in chunks
-    ]
-
-    # 4. 提取元数据
-    metadatas = [
-        {
-            key: value
-            for key, value in chunk.metadata.items()
-            if isinstance(value, (str, int, float, bool))
-        }
-        for chunk in chunks
-    ]
-
-    # 5. 生成稳定的唯一 ID
+    # 2. 生成内容驱动的稳定 ID
+    # 只对「来源 + 内容」做哈希，不掺入位置索引：
+    # 否则改动任一 chunk 都会导致后续所有 ID 漂移，旧数据无法被覆盖而残留。
     ids = []
 
-    for index, chunk in enumerate(chunks):
+    for chunk in chunks:
+
         source = chunk.metadata.get("source", "unknown")
 
-        content = (
-            f"{source}:{index}:{chunk.page_content}"
-        )
+        content = f"{source}:{chunk.page_content}"
 
         chunk_id = hashlib.sha256(
             content.encode("utf-8")
@@ -69,15 +38,13 @@ def save_embeddings(
 
         ids.append(chunk_id)
 
-    # 6. 获取 Collection
-    collection = get_collection()
+    # 3. 获取向量数据库
+    vector_store = get_vector_store()
 
-    # 7. 批量写入向量数据库
-    collection.upsert(
+    # 4. 批量写入
+    vector_store.add_documents(
+        documents=chunks,
         ids=ids,
-        documents=documents,
-        embeddings=embeddings,
-        metadatas=metadatas,
     )
 
     return len(chunks)
