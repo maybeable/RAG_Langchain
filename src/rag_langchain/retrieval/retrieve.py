@@ -3,21 +3,8 @@ from langchain_core.documents import Document
 from rag_langchain.embedding.model import get_vector_store
 
 
-def retrieve_documents(
-    query: str,
-    k: int = 4,
-) -> list[tuple[Document, float]]:
-    """
-    根据用户问题召回相关文档。
-
-    Args:
-        query: 用户提出的问题。
-        k: 召回的文档数量。
-
-    Returns:
-        list[tuple[Document, float]]:
-            文档及其距离分数。
-    """
+def retrieve_documents(query: str, k: int = 4,) -> list[tuple[Document, float]]:
+    #根据用户问题召回相关文档。
 
     # 1. 获取向量数据库
     vector_store = get_vector_store()

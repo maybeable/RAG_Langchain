@@ -18,20 +18,8 @@ def clean_markdown(text: str) -> str:
 
 
 def split_by_headers(text: str) -> list[tuple[dict, str]]:
-    """
-    按 Markdown 标题切分章节，保留行首空白。
 
-    为什么不用 MarkdownHeaderTextSplitter：
-    它对每一行都执行 line.strip()，会把代码块内的行首缩进抹掉。
-    Python 靠缩进定语法，缩进丢失后代码语义即失效。
-
-    Args:
-        text: 清洗后的 Markdown 文本。
-
-    Returns:
-        list[tuple[dict, str]]: (标题层级字典, 章节正文) 列表。
-            标题层级字典形如 {"h1": "...", "h2": "..."}。
-    """
+    #按 Markdown 标题切分章节，保留行首空白。
 
     sections: list[tuple[dict, str]] = []
 
@@ -75,12 +63,7 @@ def split_by_headers(text: str) -> list[tuple[dict, str]]:
     return sections
 
 
-def split_markdown(
-    documents: list[Document],
-    chunk_size: int = 800,
-    chunk_overlap: int = 60,
-    # min_chars: int=120
-) -> list[Document]:
+def split_markdown(documents: list[Document], chunk_size: int = 800, chunk_overlap: int = 60) -> list[Document]:
 
     # 1. 创建递归字符切分器（Markdown 感知，自带代码块/标题分隔符）
     recursive_splitter = RecursiveCharacterTextSplitter.from_language(

@@ -28,15 +28,9 @@ COLLECTION_NAME = "rag_knowledge"
 _embedding_model: Embeddings | None = None
 
 
+# 获取全局 Embedding 模型（懒加载）
+
 def get_embeddings() -> Embeddings:
-    """
-    获取全局 Embedding 模型（懒加载）。
-
-    首次调用时才加载模型权重，之后复用同一实例。
-
-    Returns:
-        Embeddings: Embedding 模型对象。
-    """
 
     global _embedding_model
 
@@ -49,18 +43,9 @@ def get_embeddings() -> Embeddings:
 
     return _embedding_model
 
-
+# 获取 LangChain Chroma 向量数据库
 def get_vector_store() -> Chroma:
-    """
-    获取 LangChain Chroma 向量数据库。
-
-    Embedding 模型已挂载到向量库上，写入与检索时的向量化
-    均由 Chroma 自动完成，无需手动调用 embedding。
-
-    Returns:
-        Chroma: 向量数据库对象。
-    """
-
+    
     return Chroma(
         collection_name=COLLECTION_NAME,
         embedding_function=get_embeddings(),
