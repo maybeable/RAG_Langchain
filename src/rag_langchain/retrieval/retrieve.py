@@ -1,6 +1,6 @@
 
 from langchain_core.documents import Document
-from rag_langchain.storage.db_config import get_vector_store
+from rag_langchain.embedding.model import get_vector_store
 
 
 def retrieve_documents(

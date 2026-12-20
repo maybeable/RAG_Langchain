@@ -1,6 +1,8 @@
 import hashlib
+
 from langchain_core.documents import Document
-from rag_langchain.storage.db_config import get_vector_store
+
+from rag_langchain.embedding.model import get_vector_store
 
 
 def save_embeddings(
@@ -9,9 +11,11 @@ def save_embeddings(
     """
     将文本和元数据保存到 ChromaDB。
 
+    向量化由挂载在向量库上的 Embedding 模型自动完成，
+    此处只需提交文本与 ID。
+
     Args:
         chunks: 切分后的 Document 列表。
-        embedding_function: Embedding 模型对象。
 
     Returns:
         int: 本次写入的 Chunk 数量。
