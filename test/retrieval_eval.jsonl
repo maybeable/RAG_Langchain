@@ -1,0 +1,9 @@
+{"id":"q01","type":"single","query":"怎样临时退出当前 conda 环境？","source":"Python 的安装和环境设置.md","evidence":["conda deactivate"]}
+{"id":"q02","type":"single","query":"每次打开终端前面都有 (base)，怎么让它以后别自动启动？","source":"Python 的安装和环境设置.md","evidence":["conda config --set auto_activate_base false"]}
+{"id":"q03","type":"single","query":"两个项目都叫 .venv，怎么让激活后的提示符显示项目名？","source":"Python 的安装和环境设置.md","evidence":["python3 -m venv --prompt=project_A .venv"]}
+{"id":"q04","type":"single","query":"怎么查 requests 到底装到了哪个目录？","source":"Python 的安装和环境设置.md","evidence":["pip show requests"]}
+{"id":"q05","type":"single","query":"换电脑后如何按依赖清单一次装好所有 Python 包？","source":"Python 的安装和环境设置.md","evidence":["pip install -r requirements.txt"]}
+{"id":"q06","type":"multi","query":"在 Mac 上怎么列出所有 python3 路径，再指定 Python 3.12 查看版本？","source":"Python 的安装和环境设置.md","evidence":["which -a python3","python3.12 --version"]}
+{"id":"q07","type":"multi","query":"怎么确认 requests 装在哪，再把当前环境依赖导出到 requirements.txt？","source":"Python 的安装和环境设置.md","evidence":["pip show requests","pip freeze > requirements.txt"]}
+{"id":"q08","type":"ambiguous","query":"如果我电脑上有多个conda怎么办","evidence":[],"note":"先区分多个 Conda 安装、多个环境和多个 Python 解释器，分别确认意图。"}
+{"id":"q09","type":"unanswerable","query":"如何在 Windows 上彻底卸载 Anaconda 并清理注册表？","evidence":[],"note":"知识库只介绍退出和关闭自动启动，没有卸载步骤。"}

@@ -10,4 +10,4 @@ wheels/
 .venv
 .env
 chroma_db/
-
+.pytest_cache/

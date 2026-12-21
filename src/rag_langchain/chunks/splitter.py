@@ -1,20 +1,18 @@
 import re
+
 from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_text_splitters import Language
+
+from rag_langchain.model.splitter import CHUNK_OVERLAP, CHUNK_SIZE, get_splitter
 
 
 # 匹配 ATX 标题：行首 1-6 个 # 后跟一个空格
 HEADER_PATTERN = re.compile(r"^(#{1,6}) (.+)$")
 
-
+# 清洗 Markdown 文本，仅移除水平分隔线
 def clean_markdown(text: str) -> str:
-    """
-    清洗 Markdown 文本，仅移除水平分隔线
-    """
 
     # 只删除独占一行的 --- 水平分隔线，保留正文中出现的 ---
-    return re.sub(r"^\s*---+\s*$", "", text, flags=re.M)
+    return re.sub(r"^[ \t]*-{3,}[ \t]*$", "", text, flags=re.MULTILINE,)
 
 
 def split_by_headers(text: str) -> list[tuple[dict, str]]:
@@ -63,14 +61,14 @@ def split_by_headers(text: str) -> list[tuple[dict, str]]:
     return sections
 
 
-def split_markdown(documents: list[Document], chunk_size: int = 800, chunk_overlap: int = 60) -> list[Document]:
-
-    # 1. 创建递归字符切分器（Markdown 感知，自带代码块/标题分隔符）
-    recursive_splitter = RecursiveCharacterTextSplitter.from_language(
-        Language.MARKDOWN,
-        chunk_size=chunk_size,
-        chunk_overlap=chunk_overlap,
-    )
+def split_markdown(
+    documents: list[Document],
+    chunk_size: int = CHUNK_SIZE,
+    chunk_overlap: int = CHUNK_OVERLAP,
+) -> list[Document]:
+    
+    # 1. 创建 Markdown 切分器
+    recursive_splitter = get_splitter(chunk_size, chunk_overlap)
 
     all_chunks = []
 
@@ -103,12 +101,12 @@ def split_markdown(documents: list[Document], chunk_size: int = 800, chunk_overl
             for chunk in recursive_splitter.split_text(body):
 
                 chunk = chunk.strip()
-                if len(chunk) < 30:          # 丢弃噪声 chunk
+                # 仅过滤空白 chunk，保留有意义的短文本
+                if not chunk:
                     continue
 
                 # 切分【之后】逐 chunk 注入前缀 —— 每个 chunk 都有上下文
                 content = f"所属章节：{section_path}\n\n{chunk}" if section_path else chunk
-
                 all_chunks.append(
                     Document(
                         page_content=content,

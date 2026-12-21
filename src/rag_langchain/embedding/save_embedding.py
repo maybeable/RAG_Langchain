@@ -2,38 +2,30 @@ import hashlib
 
 from langchain_core.documents import Document
 
-from rag_langchain.embedding.model import get_vector_store
+from rag_langchain.crud import chroma
 
-#  将文本和元数据保存到 ChromaDB
+
+def generate_chunk_id(chunk: Document) -> str:
+    content = f"{chunk.metadata['source']}:{chunk.page_content}"
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+# 同步单个文件的全部 Chunk，返回新增数量。空列表不触发删除。
 def save_embeddings(chunks: list[Document]) -> int:
-    # 1. 检查数据
+    
     if not chunks:
         return 0
 
-    # 2. 生成内容驱动的稳定 ID
-    # 只对「来源 + 内容」做哈希，不掺入位置索引：
-    # 否则改动任一 chunk 都会导致后续所有 ID 漂移，旧数据无法被覆盖而残留。
-    ids = []
+    source = chunks[0].metadata["source"]
+    if any(chunk.metadata["source"] != source for chunk in chunks):
+        raise ValueError("一次只能同步一个来源的文档")
 
-    for chunk in chunks:
+    store = chroma.get_vector_store()
+    old_ids = chroma.get_document_ids(store, source)
+    current = {generate_chunk_id(chunk): chunk for chunk in chunks}
+    added = {key: doc for key, doc in current.items() if key not in old_ids}
 
-        source = chunk.metadata.get("source", "unknown")
-
-        content = f"{source}:{chunk.page_content}"
-
-        chunk_id = hashlib.sha256(
-            content.encode("utf-8")
-        ).hexdigest()
-
-        ids.append(chunk_id)
-
-    # 3. 获取向量数据库
-    vector_store = get_vector_store()
-
-    # 4. 批量写入
-    vector_store.add_documents(
-        documents=chunks,
-        ids=ids,
-    )
-
-    return len(chunks)
+    # 先写入新增内容，写入失败时保留旧数据。
+    chroma.upsert_documents(store, added)
+    chroma.delete_documents(store, old_ids - current.keys())
+    return len(added)
