@@ -14,9 +14,9 @@ SOURCE = Path("data/Python 的安装和环境设置.md")
 PREVIEW = Path(__file__).with_name("chunks_preview.md")
 DEFAULT_QUERY = "如果我电脑上有多个conda怎么办"
 
-
+# 同一章节内以切片位置区分重复正文，供预览和排名对照使用
 def generate_chunk_id(doc: Document) -> str:
-    """同一章节内以切片位置区分重复正文，供预览和排名对照使用。"""
+    
     return f"{doc.metadata['parent_id']}:{doc.metadata['chunk_index']}"
 
 

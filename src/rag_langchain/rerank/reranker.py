@@ -2,11 +2,11 @@ from langchain_core.documents import Document
 
 from rag_langchain.models.rerank import get_reranker
 
-
+# 保留精排分数，方便对照召回排名
 def rerank_with_scores(
     query: str, retrieval: list[tuple[Document, float]]
 ) -> list[tuple[Document, float]]:
-    """保留精排分数，方便对照召回排名。"""
+    
     if not retrieval:
         return []
 
