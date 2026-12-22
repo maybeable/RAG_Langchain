@@ -1,6 +1,6 @@
 from langchain_core.documents import Document
 
-from rag_langchain.model.rerank import get_reranker
+from rag_langchain.models.rerank import get_reranker
 
 
 def rerank_with_scores(

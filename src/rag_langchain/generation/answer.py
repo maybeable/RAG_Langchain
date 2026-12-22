@@ -2,7 +2,7 @@ from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 
 from rag_langchain.generation.prompt import ANSWER_PROMPT
-from rag_langchain.model.llm import get_llm
+from rag_langchain.models.llm import get_llm
 
 # 按精排顺序编号。正文已有章节前缀，无需发送本地路径等元数据
 def build_context(documents: list[Document]) -> str:
